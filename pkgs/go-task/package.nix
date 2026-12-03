@@ -5,14 +5,14 @@
   installShellFiles,
 }:
 
-stdenvNoCC.mkDerivation (finalAttrs: {
+let
+  sources = lib.importJSON ./sources.json;
+in
+stdenvNoCC.mkDerivation {
   pname = "go-task";
-  version = "3.54.0";
+  inherit (sources) version;
 
-  src = fetchurl {
-    url = "https://github.com/go-task/task/releases/download/v${finalAttrs.version}/task_darwin_arm64.tar.gz";
-    hash = "sha256-Eqafzze7jVvJFQxE+ak2d1tz5Z/wRMLCRSMvGYwTVjc=";
-  };
+  src = fetchurl sources.systems.${stdenvNoCC.hostPlatform.system};
 
   sourceRoot = ".";
 
@@ -34,6 +34,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     homepage = "https://taskfile.dev";
     license = lib.licenses.mit;
     mainProgram = "task";
-    platforms = [ "aarch64-darwin" ];
+    platforms = builtins.attrNames sources.systems;
   };
-})
+}

@@ -1,0 +1,14 @@
+{
+  "version": "3.55.0",
+  "github": "go-task/task",
+  "systems": {
+    "aarch64-darwin": {
+      "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_darwin_arm64.tar.gz",
+      "hash": "sha256-1mKc39paSQ5CkOjLqWQcEv5Qx6ghaJRi/HahuDreTII="
+    },
+    "aarch64-linux": {
+      "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_linux_arm64.tar.gz",
+      "hash": "sha256-ba3P5ZLASxrEy7MXXPQ4imHgE1nOaZFkot30QaUNNts="
+    }
+  }
+}
