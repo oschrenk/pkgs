@@ -7,14 +7,14 @@
 
 swiftPackages.stdenv.mkDerivation {
   pname = "despacer";
-  version = "0-unstable-2026-11-10";
+  version = "0-unstable-2026-11-30";
 
   # Upstream has no tags or releases, so this pins a revision.
   src = fetchFromGitHub {
     owner = "MattSenter";
     repo = "despacer";
-    rev = "cc5656f385d5c2ee7a47ac65468d5b098c965d1f";
-    hash = "sha256-U715y4igH5R047Y1u7iJFLn6yjHJKxQkGjJUI+xRY/w=";
+    rev = "64a483937279803751b46bbec4a695e31f5e12f5";
+    hash = "sha256-OSUx5/I+9Fz9uegpr8N/dpcyOMzux55+7kby55cUMpM=";
   };
 
   # Point the transcript lookup at ~/.config/claude; see patch header.
