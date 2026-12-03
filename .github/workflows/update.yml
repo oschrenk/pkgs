@@ -18,15 +18,17 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - id: list
         run: |
-          echo "packages=$(nix eval --json .#packages.aarch64-darwin --apply 'ps: builtins.attrNames (removeAttrs ps [ "opnix" ])')" >> "$GITHUB_OUTPUT"
+          names() { nix eval --json ".#packages.$1" --apply 'ps: builtins.attrNames (removeAttrs ps [ "opnix" ])'; }
+          echo "packages=$(jq -cn --argjson d "$(names aarch64-darwin)" --argjson l "$(names aarch64-linux)" \
+            '($d + $l | unique) | map({package: ., runner: (if IN($d[]) then "macos-latest" else "ubuntu-24.04-arm" end)})')" >> "$GITHUB_OUTPUT"
 
   update:
     needs: discover
-    runs-on: macos-latest
+    runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
-        package: ${{ fromJson(needs.discover.outputs.packages) }}
+        include: ${{ fromJson(needs.discover.outputs.packages) }}
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
@@ -38,9 +40,15 @@ jobs:
       - id: update
         env:
           PACKAGE: ${{ matrix.package }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          args=$(nix eval --raw ".#$PACKAGE" --apply 'p: toString (p.nixUpdateArgs or [ ])')
-          nix run nixpkgs#nix-update -- --flake --build $args "$PACKAGE"
+          if [[ -f "pkgs/$PACKAGE/sources.json" ]]; then
+            scripts/update-sources.sh "$PACKAGE"
+            nix build --no-link ".#$PACKAGE"
+          else
+            args=$(nix eval --raw ".#$PACKAGE" --apply 'p: toString (p.nixUpdateArgs or [ ])')
+            nix run nixpkgs#nix-update -- --flake --build $args "$PACKAGE"
+          fi
           echo "version=$(nix eval --raw ".#$PACKAGE.version")" >> "$GITHUB_OUTPUT"
       - uses: peter-evans/create-pull-request@v8
         with:
