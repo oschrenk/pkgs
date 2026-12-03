@@ -19,8 +19,9 @@ jobs:
       - id: list
         run: |
           names() { nix eval --json ".#packages.$1" --apply 'ps: builtins.attrNames (removeAttrs ps [ "opnix" ])'; }
-          echo "packages=$(jq -cn --argjson d "$(names aarch64-darwin)" --argjson l "$(names aarch64-linux)" \
-            '($d + $l | unique) | map({package: ., runner: (if IN($d[]) then "macos-latest" else "ubuntu-24.04-arm" end)})')" >> "$GITHUB_OUTPUT"
+          sources=$(find pkgs -name sources.json -exec dirname {} \; | xargs -n1 basename | jq -R . | jq -sc .)
+          echo "packages=$(jq -cn --argjson d "$(names aarch64-darwin)" --argjson l "$(names aarch64-linux)" --argjson s "$sources" \
+            '($d + $l | unique) | map({package: ., runner: (if IN($l[]) or IN($s[]) then "ubuntu-24.04-arm" else "macos-latest" end)})')" >> "$GITHUB_OUTPUT"
 
   update:
     needs: discover
