@@ -26,6 +26,7 @@ stdenvNoCC.mkDerivation {
       --bash completion/bash/task.bash \
       --fish completion/fish/task.fish \
       --zsh completion/zsh/_task
+    touch $out/uncached-test
     runHook postInstall
   '';
 
