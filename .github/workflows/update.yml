@@ -17,14 +17,13 @@ jobs:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
       - id: list
-        run: |
-          names() { nix eval --json ".#packages.$1" --apply 'ps: builtins.attrNames (removeAttrs ps [ "opnix" ])'; }
-          sources=$(find pkgs -name sources.json -exec dirname {} \; | xargs -n1 basename | jq -R . | jq -sc .)
-          echo "packages=$(jq -cn --argjson d "$(names aarch64-darwin)" --argjson l "$(names aarch64-linux)" --argjson s "$sources" \
-            '($d + $l | unique) | map({package: ., runner: (if IN($l[]) or IN($s[]) then "ubuntu-24.04-arm" else "macos-latest" end)})')" >> "$GITHUB_OUTPUT"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "packages=$(scripts/discover.sh)" >> "$GITHUB_OUTPUT"
 
   update:
     needs: discover
+    if: needs.discover.outputs.packages != '[]'
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
