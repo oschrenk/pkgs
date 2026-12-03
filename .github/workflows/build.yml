@@ -12,7 +12,7 @@ jobs:
       missing: ${{ steps.list.outputs.missing }}
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - run: nix flake check --no-build --all-systems
       - id: list
         run: echo "missing=$(scripts/uncached.sh)" >> "$GITHUB_OUTPUT"
@@ -27,7 +27,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - uses: cachix/cachix-action@v17
         with:
           name: oschrenk
