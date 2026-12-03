@@ -46,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $out/share/stump
     cp -r client $out/share/stump/client
 
+    touch $out/push-test
     runHook postInstall
   '';
 
