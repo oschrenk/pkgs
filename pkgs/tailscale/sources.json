@@ -1,0 +1,10 @@
+{
+  "version": "1.106.4",
+  "github": "tailscale/tailscale",
+  "systems": {
+    "aarch64-linux": {
+      "url": "https://pkgs.tailscale.com/stable/tailscale_1.106.4_arm64.tgz",
+      "hash": "sha256-YPkzgQSx/vbLGpv8I0OtpGryRfMexyWFHfJnuPpNmH0="
+    }
+  }
+}
