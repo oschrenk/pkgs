@@ -2,6 +2,10 @@
   "version": "3.0.1",
   "github": "VoidNullable/lific",
   "systems": {
+    "aarch64-darwin": {
+      "url": "https://github.com/VoidNullable/lific/releases/download/v3.0.1/lific-macos-aarch64",
+      "hash": "sha256-sGGOuj6lb+4nXbPILCRzVM4Yks93ojWAnuBsvMITLB0="
+    },
     "aarch64-linux": {
       "url": "https://github.com/VoidNullable/lific/releases/download/v3.0.1/lific-linux-aarch64",
       "hash": "sha256-XAVvDQUNqKgsnfHY8a6f31K5UcjcW5nmfTqzEp8w55A="
