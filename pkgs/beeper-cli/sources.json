@@ -1,0 +1,10 @@
+{
+  "version": "0.6.5",
+  "github": "beeper/cli",
+  "systems": {
+    "aarch64-darwin": {
+      "url": "https://github.com/beeper/cli/releases/download/v0.6.5/beeper-cli-0.6.5-macos-arm64.zip",
+      "hash": "sha256-1xDIHS/cfO3KwM2bIZ0Ufc2fi3BcetMB1FHbV9qJJMU="
+    }
+  }
+}
