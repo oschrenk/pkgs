@@ -3,6 +3,7 @@
   fetchFromGitHub,
   lib,
   rcodesign,
+  apple-sdk_26,
 }:
 
 swiftPackages.stdenv.mkDerivation {
@@ -29,6 +30,8 @@ swiftPackages.stdenv.mkDerivation {
   # prebuilt AppIcon.icns that Info.plist names via CFBundleIconFile ships instead.
   buildPhase = ''
     runHook preBuild
+    # In the macOS 27 SDK, SwiftUI's @State is a macro whose plugin ships only with Xcode.
+    export DEVELOPER_DIR=${apple-sdk_26} SDKROOT=${apple-sdk_26.sdkroot}
     app=Despacer.app/Contents
     mkdir -p $app/MacOS $app/Resources
     cp Info.plist $app/Info.plist
