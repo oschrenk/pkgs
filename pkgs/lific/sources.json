@@ -1,6 +1,9 @@
 {
   "version": "3.0.1",
-  "github": "VoidNullable/lific",
+  "latest": {
+    "url": "https://api.github.com/repos/VoidNullable/lific/releases/latest",
+    "jq": ".tag_name | ltrimstr(\"v\")"
+  },
   "systems": {
     "aarch64-darwin": {
       "url": "https://github.com/VoidNullable/lific/releases/download/v3.0.1/lific-macos-aarch64",

@@ -1,0 +1,13 @@
+{
+  "version": "4.3.386",
+  "latest": {
+    "url": "https://api.beeper.com/desktop/update-feed.json?bundleID=com.automattic.beeper.server&platform=darwin&channel=stable&arch=arm64",
+    "jq": ".version"
+  },
+  "systems": {
+    "aarch64-darwin": {
+      "url": "https://beeper-desktop.download.beeper.com/builds/beeper-server-4.3.386-macos-arm64.zip",
+      "hash": "sha256-1ZPnpLC7sMJs24MLcsIzxxEBZS9XxxjJg4HvlIb19F0="
+    }
+  }
+}
