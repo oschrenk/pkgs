@@ -23,10 +23,12 @@ needs_update() {
   version=$(jq -r .version <<<"$info")
   rev=$(jq -r '.rev // ""' <<<"$info")
   if [[ -f pkgs/$package/sources.json ]]; then
-    repo=$(jq -r .github "pkgs/$package/sources.json")
-  else
-    repo=$(jq -r '.url // ""' <<<"$info" | grep -oE 'github\.com/[^/]+/[^/]+' | cut -d/ -f2-3 || true)
+    latest=$(scripts/update-sources.sh --latest "$package") || { echo "$package: cannot read its latest version" >&2; return 0; }
+    echo "$package: latest is $latest, pinned $version" >&2
+    [[ $latest != "$version" ]]
+    return
   fi
+  repo=$(jq -r '.url // ""' <<<"$info" | grep -oE 'github\.com/[^/]+/[^/]+' | cut -d/ -f2-3 || true)
 
   case " $args " in
     *" --version=skip "*) echo "$package: pinned with --version=skip" >&2; return 1 ;;
@@ -63,7 +65,7 @@ matrix='[]'
 for package in $(jq -r '(.darwin + .linux) | keys[]' <<<"$packages"); do
   info=$(jq -c --arg p "$package" '.linux[$p] // .darwin[$p]' <<<"$packages")
   needs_update "$package" "$info" || continue
-  if jq -e --arg p "$package" '.linux | has($p)' <<<"$packages" >/dev/null || [[ -f pkgs/$package/sources.json ]]; then
+  if jq -e --arg p "$package" '.linux | has($p)' <<<"$packages" >/dev/null; then
     runner=ubuntu-24.04-arm
   else
     runner=macos-latest

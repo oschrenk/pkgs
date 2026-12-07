@@ -28,7 +28,10 @@
       packages = lib.genAttrs systems (
         system:
         let
-          pkgs = nixpkgs.legacyPackages.${system};
+          pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "beeper-server" ];
+          };
         in
         lib.filterAttrs (_: lib.meta.availableOn pkgs.stdenv.hostPlatform) (
           lib.packagesFromDirectoryRecursive {
