@@ -1,6 +1,9 @@
 {
   "version": "1.106.4",
-  "github": "tailscale/tailscale",
+  "latest": {
+    "url": "https://api.github.com/repos/tailscale/tailscale/releases/latest",
+    "jq": ".tag_name | ltrimstr(\"v\")"
+  },
   "systems": {
     "aarch64-linux": {
       "url": "https://pkgs.tailscale.com/stable/tailscale_1.106.4_arm64.tgz",

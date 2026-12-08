@@ -1,6 +1,9 @@
 {
   "version": "3.55.0",
-  "github": "go-task/task",
+  "latest": {
+    "url": "https://api.github.com/repos/go-task/task/releases/latest",
+    "jq": ".tag_name | ltrimstr(\"v\")"
+  },
   "systems": {
     "aarch64-darwin": {
       "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_darwin_arm64.tar.gz",
