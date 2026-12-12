@@ -30,7 +30,10 @@
         let
           pkgs = import nixpkgs {
             inherit system;
-            config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "beeper-server" ];
+            config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+              "beeper-server"
+              "mongodb"
+            ];
           };
         in
         lib.filterAttrs (_: lib.meta.availableOn pkgs.stdenv.hostPlatform) (

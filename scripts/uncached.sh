@@ -8,7 +8,7 @@ cache=https://oschrenk.cachix.org
 outputs=$(nix eval --json .#packages --apply 'ps:
   let
     licenses = p: let l = p.meta.license or [ ]; in if builtins.isList l then l else [ l ];
-    free = p: builtins.all (l: l.free or true) (licenses p);
+    free = p: builtins.all (l: l.free or true || l.redistributable or false) (licenses p);
   in
   builtins.mapAttrs (_: builtins.mapAttrs (_: p: if free p then p.outPath else null)) {
     inherit (ps) aarch64-darwin aarch64-linux;
@@ -20,7 +20,7 @@ for system in $(jq -r 'keys[]' <<<"$outputs"); do
   for package in $(jq -r --arg s "$system" '.[$s] | keys[]' <<<"$outputs"); do
     path=$(jq -r --arg s "$system" --arg p "$package" '.[$s][$p]' <<<"$outputs")
     if [[ $path == null ]]; then
-      echo "$system $package: skipped (unfree)" >&2
+      echo "$system $package: skipped (not redistributable)" >&2
       continue
     fi
     hash=$(basename "$path" | cut -d- -f1)

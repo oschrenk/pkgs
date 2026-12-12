@@ -31,8 +31,8 @@ jobs:
       - uses: cachix/cachix-action@v17
         with:
           name: oschrenk
-          authToken: ${{ github.event_name == 'push' && secrets.CACHIX_AUTH_TOKEN || '' }}
-          skipPush: ${{ github.event_name != 'push' }}
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          skipPush: ${{ github.event.pull_request.head.repo.fork == true }}
       - env:
           SYSTEM: ${{ matrix.system }}
           PACKAGES: ${{ matrix.packages }}
