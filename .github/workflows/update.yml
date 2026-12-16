@@ -46,13 +46,28 @@ jobs:
             scripts/update-sources.sh "$PACKAGE"
             nix build --no-link ".#$PACKAGE"
           else
-            args=$(nix eval --raw ".#$PACKAGE" --apply 'p: toString (p.nixUpdateArgs or [ ])')
-            nix run nixpkgs#nix-update -- --flake --build $args "$PACKAGE"
+            read -ra args <<< "$(nix eval --raw ".#$PACKAGE" --apply 'p: toString (p.nixUpdateArgs or [ ])')"
+            nix run nixpkgs#nix-update -- --flake --build "${args[@]}" "$PACKAGE"
           fi
           echo "version=$(nix eval --raw ".#$PACKAGE.version")" >> "$GITHUB_OUTPUT"
-      - uses: peter-evans/create-pull-request@v8
+      - id: pr
+        uses: peter-evans/create-pull-request@v8
         with:
           commit-message: "${{ matrix.package }}: ${{ steps.update.outputs.version }}"
           title: "${{ matrix.package }}: ${{ steps.update.outputs.version }}"
-          branch: update/${{ matrix.package }}
+          branch: update/${{ matrix.package }}-${{ steps.update.outputs.version }}
           delete-branch: true
+          reviewers: oschrenk
+      - if: steps.pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE: ${{ matrix.package }}
+          NEW: ${{ steps.pr.outputs.pull-request-number }}
+        run: |
+          gh pr list --repo "$GITHUB_REPOSITORY" --state open --author app/github-actions \
+            --json number,title --jq '.[] | select(.title | startswith(env.PACKAGE + ": ")) | .number' |
+          while read -r n; do
+            if [[ "$n" != "$NEW" ]]; then
+              gh pr close "$n" --repo "$GITHUB_REPOSITORY" --delete-branch --comment "Superseded by #$NEW"
+            fi
+          done
