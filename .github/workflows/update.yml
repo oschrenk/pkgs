@@ -50,11 +50,13 @@ jobs:
             nix run nixpkgs#nix-update -- --flake --build "${args[@]}" "$PACKAGE"
           fi
           echo "version=$(nix eval --raw ".#$PACKAGE.version")" >> "$GITHUB_OUTPUT"
+          echo "repo=$(nix eval --raw ".#$PACKAGE" --apply 'p: let gh = s: builtins.match "(https://github.com/[^/]+/[^/]+).*" s; home = p.meta.homepage or ""; url = p.src.url or ""; in if gh home != null then builtins.head (gh home) else if gh url != null then builtins.head (gh url) else home')" >> "$GITHUB_OUTPUT"
       - id: pr
         uses: peter-evans/create-pull-request@v8
         with:
           commit-message: "${{ matrix.package }}: ${{ steps.update.outputs.version }}"
           title: "${{ matrix.package }}: ${{ steps.update.outputs.version }}"
+          body: ${{ steps.update.outputs.repo }}
           branch: update/${{ matrix.package }}-${{ steps.update.outputs.version }}
           delete-branch: true
           reviewers: oschrenk
