@@ -14,11 +14,11 @@
 # serves the nixpkgs stump for aarch64-linux.
 stdenv.mkDerivation (finalAttrs: {
   pname = "stump";
-  version = "0.1.14";
+  version = "0.1.16";
 
   src = fetchurl {
     url = "https://github.com/stumpapp/stump/releases/download/v${finalAttrs.version}/linux-arm-build-results.zip";
-    hash = "sha256-zQrdQ9700rONPaIeyDtKQGhidrujLWFGNsU3scmyfII=";
+    hash = "sha256-Pf5NMvwhUQk43ioRA0wuC1SQ8uZBbjpnMUTAZca8Pxs=";
   };
 
   # The zip carries stump_server and client/ at the top level, with no wrapping
