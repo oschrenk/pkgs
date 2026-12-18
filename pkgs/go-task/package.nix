@@ -35,5 +35,6 @@ stdenvNoCC.mkDerivation {
     license = lib.licenses.mit;
     mainProgram = "task";
     platforms = builtins.attrNames sources.systems;
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
 }

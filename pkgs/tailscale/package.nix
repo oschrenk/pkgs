@@ -61,5 +61,6 @@ stdenvNoCC.mkDerivation {
     license = lib.licenses.bsd3;
     mainProgram = "tailscale";
     platforms = builtins.attrNames sources.systems;
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
 }
