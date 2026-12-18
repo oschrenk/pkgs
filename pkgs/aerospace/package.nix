@@ -8,11 +8,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "aerospace";
-  version = "0.22.1-Beta";
+  version = "0.22.2-Beta";
 
   src = fetchurl {
     url = "https://github.com/nikitabobko/AeroSpace/releases/download/v${finalAttrs.version}/AeroSpace-v${finalAttrs.version}.zip";
-    hash = "sha256-JCfickDTJK2f9VuQ3GXtTkysjoXaGe1b/rLolorWblE=";
+    hash = "sha256-H6Pj4rpMg9WD64Lu64hdXT/yxEMBsoffEk5qvZKLNeQ=";
   };
 
   nativeBuildInputs = [
