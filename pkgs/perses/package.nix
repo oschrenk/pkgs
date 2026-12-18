@@ -30,5 +30,6 @@ stdenvNoCC.mkDerivation {
     license = lib.licenses.asl20;
     mainProgram = "perses";
     platforms = builtins.attrNames sources.systems;
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
 }

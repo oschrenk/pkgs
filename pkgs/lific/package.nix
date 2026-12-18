@@ -32,5 +32,6 @@ stdenv.mkDerivation {
     license = lib.licenses.asl20;
     mainProgram = "lific";
     platforms = builtins.attrNames sources.systems;
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
 }

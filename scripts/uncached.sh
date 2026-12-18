@@ -9,8 +9,11 @@ outputs=$(nix eval --json .#packages --apply 'ps:
   let
     licenses = p: let l = p.meta.license or [ ]; in if builtins.isList l then l else [ l ];
     free = p: builtins.all (l: l.free or true) (licenses p);
+    # A release binary needs no build: consumers fetch it from upstream.
+    binary = p: builtins.any (s: s.shortName or "" == "binaryNativeCode") (p.meta.sourceProvenance or [ ]);
   in
-  builtins.mapAttrs (_: builtins.mapAttrs (_: p: if free p then p.outPath else null)) {
+  builtins.mapAttrs (_: builtins.mapAttrs (_: p:
+    if !free p then "unfree" else if binary p then "binary" else p.outPath)) {
     inherit (ps) aarch64-darwin aarch64-linux;
   }')
 
@@ -19,8 +22,8 @@ for system in $(jq -r 'keys[]' <<<"$outputs"); do
   missing=()
   for package in $(jq -r --arg s "$system" '.[$s] | keys[]' <<<"$outputs"); do
     path=$(jq -r --arg s "$system" --arg p "$package" '.[$s][$p]' <<<"$outputs")
-    if [[ $path == null ]]; then
-      echo "$system $package: skipped (unfree)" >&2
+    if [[ $path != /* ]]; then
+      echo "$system $package: skipped ($path)" >&2
       continue
     fi
     hash=$(basename "$path" | cut -d- -f1)
