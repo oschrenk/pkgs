@@ -1,13 +1,13 @@
 {
-  "version": "1.106.4",
+  "version": "1.106.6",
   "latest": {
     "url": "https://api.github.com/repos/tailscale/tailscale/releases/latest",
     "jq": ".tag_name | ltrimstr(\"v\")"
   },
   "systems": {
     "aarch64-linux": {
-      "url": "https://pkgs.tailscale.com/stable/tailscale_1.106.4_arm64.tgz",
-      "hash": "sha256-YPkzgQSx/vbLGpv8I0OtpGryRfMexyWFHfJnuPpNmH0="
+      "url": "https://pkgs.tailscale.com/stable/tailscale_1.106.6_arm64.tgz",
+      "hash": "sha256-dqzCUSfFHqAiQQMOmW6YYUTYueEJcUC7qEvTeFPtDCg="
     }
   }
 }
