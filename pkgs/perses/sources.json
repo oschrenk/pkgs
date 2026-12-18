@@ -1,17 +1,17 @@
 {
-  "version": "0.55.1",
+  "version": "0.55.2",
   "latest": {
     "url": "https://api.github.com/repos/perses/perses/releases/latest",
     "jq": ".tag_name | ltrimstr(\"v\")"
   },
   "systems": {
     "aarch64-darwin": {
-      "url": "https://github.com/perses/perses/releases/download/v0.55.1/perses_0.55.1_darwin_arm64.tar.gz",
-      "hash": "sha256-+oQkxosNGszgeGneyJZ9EC3Z2Sb2p+jrrr1bopKpfc8="
+      "url": "https://github.com/perses/perses/releases/download/v0.55.2/perses_0.55.2_darwin_arm64.tar.gz",
+      "hash": "sha256-hs8UAAfSpf7ECxUZD9zx+lWpn/f1RmE/XEiqRTJe+4s="
     },
     "aarch64-linux": {
-      "url": "https://github.com/perses/perses/releases/download/v0.55.1/perses_0.55.1_linux_arm64.tar.gz",
-      "hash": "sha256-vXd7GDYi4urtpmRXSL5H1lr7Z+uRqo2Ncmp8EO/YocU="
+      "url": "https://github.com/perses/perses/releases/download/v0.55.2/perses_0.55.2_linux_arm64.tar.gz",
+      "hash": "sha256-h31CdyTyjjTBwz/whn8op8iB912dIFTOBa95IkrveU4="
     }
   }
 }
