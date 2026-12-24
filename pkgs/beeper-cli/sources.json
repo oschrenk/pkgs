@@ -1,13 +1,13 @@
 {
-  "version": "0.6.6",
+  "version": "0.6.9",
   "latest": {
     "url": "https://api.github.com/repos/beeper/cli/releases/latest",
     "jq": ".tag_name | ltrimstr(\"v\")"
   },
   "systems": {
     "aarch64-darwin": {
-      "url": "https://github.com/beeper/cli/releases/download/v0.6.6/beeper-cli-0.6.6-macos-arm64.zip",
-      "hash": "sha256-GoFr6EWyvH9EHtlnfbphF7GeFzj0IQlp7YFIkskKsCg="
+      "url": "https://github.com/beeper/cli/releases/download/v0.6.9/beeper-cli-0.6.9-macos-arm64.zip",
+      "hash": "sha256-NyTWyusJ4Mw1AVXr6nhJucdDtFLlKJrv5+aMSF5rsQ8="
     }
   }
 }
