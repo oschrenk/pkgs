@@ -1,17 +1,17 @@
 {
-  "version": "3.1.1",
+  "version": "4.0.0",
   "latest": {
     "url": "https://api.github.com/repos/VoidNullable/lific/releases/latest",
     "jq": ".tag_name | ltrimstr(\"v\")"
   },
   "systems": {
     "aarch64-darwin": {
-      "url": "https://github.com/VoidNullable/lific/releases/download/v3.1.1/lific-macos-aarch64",
-      "hash": "sha256-HCunTVfqrcVyOS5w/aeojctRM6aeodFttqTRTHzApEU="
+      "url": "https://github.com/VoidNullable/lific/releases/download/v4.0.0/lific-macos-aarch64",
+      "hash": "sha256-gtLUerTa3ZowY12imTBAp0lg3K9WlUWYI2fYWcTZ46g="
     },
     "aarch64-linux": {
-      "url": "https://github.com/VoidNullable/lific/releases/download/v3.1.1/lific-linux-aarch64",
-      "hash": "sha256-ZMgOkINKTe/u7m0Py60g7l21zlHuOQ+TtP1Q9yWKQU0="
+      "url": "https://github.com/VoidNullable/lific/releases/download/v4.0.0/lific-linux-aarch64",
+      "hash": "sha256-cZYvKySGWTaOFYRHHYZU0Eq8HMA0jqmEezFEXWQ5XDM="
     }
   }
 }
