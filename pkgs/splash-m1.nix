@@ -8,11 +8,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "splash-m1";
-  version = "1.9.1-m1";
+  version = "1.9.2-m1";
 
   src = fetchurl {
     url = "https://github.com/paperniuk/splash/releases/download/${finalAttrs.version}/splash-${finalAttrs.version}-arm64-macos26.tar.gz";
-    hash = "sha256-nRICi8tFXNXD/aNkviyQTBBXZJnbI+m9NoAmtdo7Eok=";
+    hash = "sha256-QB/GX+d+u9agxcxpiArD54Dbaxw0AP6aBEt4hPSZjuY=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
